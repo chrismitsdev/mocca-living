@@ -137,14 +137,12 @@ function Crossing({crossing}: {crossing: CrossingWait}) {
             <Typography variant='h4'>
               {t('minutes', {minutes: reading.minutes})}
             </Typography>
-            {reading.level && (
-              <Badge
-                variant={LEVEL_BADGE[reading.level]}
-                size='small'
-              >
-                {t(`level.${reading.level}`)}
-              </Badge>
-            )}
+            <Badge
+              variant={LEVEL_BADGE[reading.level]}
+              size='small'
+            >
+              {t(`level.${reading.level}`)}
+            </Badge>
           </div>
         )}
       </div>

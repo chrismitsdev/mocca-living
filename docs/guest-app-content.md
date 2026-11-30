@@ -106,8 +106,17 @@ motion".
     Kyprinos–Ivaylovgrad (`id_820`), Ormenio–Kapitan Petko Voyvoda
     (`id_824`). The second Kipi entry (`id_549`) is observed data but
     marked inactive, so it isn't used.
-  - Fetched on the server, cached 30 minutes: the border endpoint counts as
-    a "heavy" call, 200 a day on the free plan; two directions use 96.
+  - Fetched on the server; the response is kept in Upstash
+    (`guest:borderSnapshot:<direction>`) with its fetch time. Under 30
+    minutes old it is reused; older, it is fetched again before the page
+    renders; if nakordoni fails, the last snapshot is used (its values still
+    fall to the 2-hour limit). The border endpoint counts as a "heavy" call,
+    200 a day on the free plan; two directions every 30 minutes use at most
+    96, shared by dev, previews and production (one Upstash database).
+  - Not Next's fetch cache (fixed 30 Nov 2026): `revalidate` is
+    stale-while-revalidate, so the first visitor after a quiet spell got a
+    snapshot hours old, and every crossing showed "no recent estimate"
+    while fresh values were available.
   - Their terms, all applied: key on the server only; free data is a
     15–30 minute old snapshot, refreshed in steps (in testing, still 00:33
     at 01:04 while their website showed 00:44); each value shows its age
@@ -116,6 +125,11 @@ motion".
     official; a visible, followed "Data by nakordoni.eu" link. A missing,
     stale (their flag, or older than 2 hours) or malformed value shows "no
     recent estimate", never a number.
+  - Wait badge (30 Nov 2026): worked out from the minutes, not from their
+    `wait_status`, which is null at some crossings (42 min was "green" at
+    Kyprinos and null at Nymfaia in the same snapshot). Up to 45 min
+    "Μικρή", up to 1.5 h "Μέτρια", above that "Μεγάλη" (the scale of the
+    Turkish driver-report sites).
   - **Data quality**: for our crossings the values are modelled
     (`data_quality: low`) and look generic (e.g. 66 min at both Turkish
     crossings at 00:33, 36–42 min at all Bulgarian ones). The owner was

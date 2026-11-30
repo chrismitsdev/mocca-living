@@ -1,5 +1,11 @@
-import {describe, expect, it} from 'vitest'
-import {MAX_READING_AGE_MINUTES, parseBorderResponse} from './border'
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
+import {
+  fetchBorderWaits,
+  MAX_READING_AGE_MINUTES,
+  parseBorderResponse,
+  waitLevel
+} from './border'
+import {createMemoryStore} from './store/kv'
 
 const NOW = Date.parse('2026-11-24T12:00:00Z')
 const minutesAgo = (minutes: number) =>
@@ -99,17 +105,18 @@ describe('parseBorderResponse', () => {
     expect(kipi.reading?.minutes).toBe(25)
   })
 
-  it('maps both status vocabularies and leaves unknown ones without a level', () => {
-    const level = (wait_status: unknown) =>
-      parseBorderResponse(response(checkpoint({wait_status})), 'turkey', NOW)[0]
-        .reading?.level
-    expect(level('green')).toBe('low')
-    expect(level('free_flow')).toBe('low')
-    expect(level('moderate')).toBe('medium')
-    expect(level('red')).toBe('high')
-    expect(level('heavy')).toBe('high')
-    expect(level('purple')).toBeNull()
-    expect(level(null)).toBeNull()
+  it('works out the level from the minutes, ignoring their status', () => {
+    const level = (wait_min: number, wait_status: unknown) =>
+      parseBorderResponse(
+        response(checkpoint({wait_min, wait_status})),
+        'turkey',
+        NOW
+      )[0].reading?.level
+    // Seen live: 42 min was "green" at one crossing and null at another
+    expect(level(42, null)).toBe('low')
+    expect(level(42, 'green')).toBe('low')
+    expect(level(84, 'green')).toBe('medium')
+    expect(level(120, 'yellow')).toBe('high')
   })
 
   it('only links to nakordoni.eu', () => {
@@ -140,5 +147,103 @@ describe('parseBorderResponse', () => {
         )
       ).toBe(true)
     }
+  })
+})
+
+describe('waitLevel', () => {
+  it.each([
+    [0, 'low'],
+    [45, 'low'],
+    [46, 'medium'],
+    [90, 'medium'],
+    [91, 'high'],
+    [300, 'high']
+  ])('%d minutes is %s', (minutes, level) => {
+    expect(waitLevel(minutes)).toBe(level)
+  })
+})
+
+describe('fetchBorderWaits', () => {
+  const MINUTE = 60_000
+  let calls = 0
+  // A fake nakordoni whose snapshot is always 5 minutes old
+  const api =
+    (status = 200): typeof fetch =>
+    async () => {
+      calls++
+      return new Response(
+        JSON.stringify(
+          response(
+            checkpoint({
+              updated_at: new Date(clock - 5 * MINUTE).toISOString()
+            })
+          )
+        ),
+        {status}
+      )
+    }
+  const failing: typeof fetch = async () => {
+    calls++
+    throw new Error('network down')
+  }
+  let clock = NOW
+  let store = createMemoryStore(() => clock)
+
+  beforeEach(() => {
+    calls = 0
+    clock = NOW
+    store = createMemoryStore(() => clock)
+    vi.stubEnv('NAKORDONI_API_KEY', 'test-key')
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+  })
+
+  const waits = (fetcher: typeof fetch) =>
+    fetchBorderWaits('turkey', {store, now: clock, fetcher})
+
+  it('fetches once, then reuses the snapshot for 30 minutes', async () => {
+    expect((await waits(api())).crossings[0].reading?.minutes).toBe(25)
+    clock += 29 * MINUTE
+    await waits(api())
+    expect(calls).toBe(1)
+  })
+
+  it('fetches again before rendering once the snapshot is 30 minutes old', async () => {
+    await waits(api())
+    // The case that broke on 30 Nov: a visit long after the last one
+    clock += 3 * 60 * MINUTE
+    const result = await waits(api())
+    expect(calls).toBe(2)
+    expect(result.crossings[0].reading?.updatedAt).toBe(
+      new Date(clock - 5 * MINUTE).toISOString()
+    )
+  })
+
+  it('falls back to the last snapshot when nakordoni fails', async () => {
+    await waits(api())
+    clock += 40 * MINUTE
+    const result = await waits(failing)
+    expect(result.ok).toBe(true)
+    expect(result.crossings[0].reading?.minutes).toBe(25)
+  })
+
+  it('still drops values past the 2-hour limit in the fallback', async () => {
+    await waits(api())
+    clock += 119 * MINUTE
+    expect((await waits(api(503))).crossings[0].reading).toBeNull()
+  })
+
+  it('reports unavailable with no snapshot and a failing service', async () => {
+    expect(await waits(api(500))).toMatchObject({ok: false})
+    expect(await waits(failing)).toMatchObject({ok: false})
+  })
+
+  it('makes no request without a key', async () => {
+    vi.stubEnv('NAKORDONI_API_KEY', '')
+    expect(await waits(api())).toMatchObject({ok: false})
+    expect(calls).toBe(0)
   })
 })
