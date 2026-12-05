@@ -15,8 +15,8 @@ importers:
         specifier: ^2.6.9
         version: 2.6.9
       '@eloqnt/cli':
-        specifier: ^0.8.0
-        version: 0.8.0(@swc/helpers@0.5.23)(ai@7.0.150(zod@4.6.7))
+        specifier: ^0.9.0
+        version: 0.9.0(@swc/helpers@0.5.23)(ai@7.0.150(zod@4.6.7))
       '@react-email/ui':
         specifier: ^6.11.18
         version: 6.11.18(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -264,8 +264,8 @@ packages:
     resolution: {integrity: sha512-dlT1m5e/0yUL0kRNcQn7yGLVThkgbB0Ga/1AmfDDC/8ik6AIiSf2QLQO2zPYvefsHP0aFgxO93cVLCCfDp7kzQ==}
     engines: {node: '>= 20.12.0'}
 
-  '@eloqnt/cli@0.8.0':
-    resolution: {integrity: sha512-Bpgz0ITVqlTsVY8gsDVoU8PT6EtYfgwKzLbBzNMRMFm5vEFUAMoBVWlSLpvugAs/aySJ7y5dWE3mgcUe2fliXA==}
+  '@eloqnt/cli@0.9.0':
+    resolution: {integrity: sha512-QlZVtk9wFrYHPchtqwfxLoiwA7DBVjnXhZpdPNxl/1TgfsQG5mvpzjGCi7Rz3TXRPtFGu+XA8+hzI8BnS23kxQ==}
     hasBin: true
     peerDependencies:
       ai: ^7.0.8
@@ -288,8 +288,8 @@ packages:
   '@eloqnt/messages@0.1.0':
     resolution: {integrity: sha512-/YIr/bPaRCJmPGR5OrqVoado0j5ijcD7q95jZlkIzd0ipmEM4s+805c9PafoLUKCrudMEI4gqIUsZ24hZ0d2pQ==}
 
-  '@eloqnt/sdk@0.8.0':
-    resolution: {integrity: sha512-hu1Egs9rT05McV+i5vmYY7K+fz9DIIfBHpH8rH7BBGEAXL0yKU/pNZ4ReOtlSpYSQkeTbU+W5JJizUV+3lzjDQ==}
+  '@eloqnt/sdk@0.9.0':
+    resolution: {integrity: sha512-YSne4EeBA50a3HeBvVU1o58uwg4L1xeWFIw/J7oPXhSoUCFBjsr+FT9+my65mgpPCp4WIxm2+FwD+SSFFAYSmg==}
     peerDependencies:
       ai: ^7.0.8
     peerDependenciesMeta:
@@ -2833,11 +2833,6 @@ packages:
     resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
     engines: {node: '>=20'}
 
-  yaml@2.9.1:
-    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
-    engines: {node: '>= 14.6'}
-    hasBin: true
-
   yoctocolors@2.2.0:
     resolution: {integrity: sha512-xYqdZFUK/VYazNl/oCDYN+3WloWQwMfZxBoiNt6qNyk+xfOdi598muWE42rNZFp1kNOiqW936q5RhUdnpqElSg==}
     engines: {node: '>=18'}
@@ -2989,10 +2984,10 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 1.0.5
 
-  '@eloqnt/cli@0.8.0(@swc/helpers@0.5.23)(ai@7.0.150(zod@4.6.7))':
+  '@eloqnt/cli@0.9.0(@swc/helpers@0.5.23)(ai@7.0.150(zod@4.6.7))':
     dependencies:
       '@clack/prompts': 1.8.1
-      '@eloqnt/sdk': 0.8.0(@swc/helpers@0.5.23)(ai@7.0.150(zod@4.6.7))
+      '@eloqnt/sdk': 0.9.0(@swc/helpers@0.5.23)(ai@7.0.150(zod@4.6.7))
       citty: 0.1.6
       open: 11.0.4
       picocolors: 1.1.1
@@ -3026,7 +3021,7 @@ snapshots:
       '@eloqnt/format-json': 0.1.1
       '@eloqnt/format-po': 0.1.2
 
-  '@eloqnt/sdk@0.8.0(@swc/helpers@0.5.23)(ai@7.0.150(zod@4.6.7))':
+  '@eloqnt/sdk@0.9.0(@swc/helpers@0.5.23)(ai@7.0.150(zod@4.6.7))':
     dependencies:
       '@eloqnt/config': 0.1.2
       '@eloqnt/extractor': 0.1.0(@swc/helpers@0.5.23)
@@ -3039,7 +3034,6 @@ snapshots:
       magic-string: 0.30.21
       next-intl-swc-plugin-extractor: 4.14.9
       tinyglobby: 0.2.17
-      yaml: 2.9.1
       zod: 4.6.7
     optionalDependencies:
       ai: 7.0.150(zod@4.6.7)
@@ -5338,8 +5332,6 @@ snapshots:
     dependencies:
       is-wsl: 3.1.1
       powershell-utils: 0.2.1
-
-  yaml@2.9.1: {}
 
   yoctocolors@2.2.0: {}
 
