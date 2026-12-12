@@ -255,7 +255,8 @@ Keys are namespaced `guest:*` (guest app) and `admin:*` (admin), with `:`
 between levels (renamed from `guestApp*` on 10 Nov 2026). The database
 (`shared-redis`) is shared with other sites, so the store adds `mocca:` in
 front of every key (`src/lib/guest-app/store/upstash.ts`; existing keys moved
-on 12 Dec 2026 with `scripts/migrate-redis-prefix.ts`). Key names below leave
+on 12 Dec 2026 by a one-off script, removed after use; see commit
+`6ad6330`). Key names below leave
 the prefix out; in the Upstash console, type it: `mocca:guest:reservation:…`.
 
 `guest:reservation:<normalisedReservationNumber>`:
