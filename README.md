@@ -17,3 +17,16 @@ You can take a look at the website [here](https://moccaliving.com).
 - [Valibot](https://valibot.dev/) schema & data validation library
 - [Resend](https://resend.com/home) API for sending transactional emails
 - [ReAudio](https://sina-byn.github.io/re-audio/) Headless React audio player library
+
+## Contact form
+
+The contact form needs these environment variables (in `.env.local` for development, in Vercel for production):
+
+| Variable             | Example                           | Notes                                  |
+| -------------------- | --------------------------------- | -------------------------------------- |
+| `RESEND_API_KEY`     | `re_…`                            | Resend API key                         |
+| `CONTACT_EMAIL_FROM` | `Mocca Living <info@example.com>` | Must be on a domain verified in Resend |
+| `CONTACT_EMAIL_TO`   | `owner@example.com`               | Recipient(s), comma-separated          |
+| `CONTACT_EMAIL_CC`   | `dev@example.com`                 | Optional, comma-separated              |
+
+The visitor also gets a confirmation email in their language. Replies to the enquiry go straight to the visitor (the email's reply-to is their address). The subject is tagged `(Preview)` on Vercel preview deployments and `(Dev mode)` locally.
