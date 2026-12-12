@@ -88,3 +88,27 @@ export function createMemoryStore(now: () => number = Date.now) {
   }
   return store
 }
+
+/**
+ * Prefixes every key, so this app's keys can't collide with other sites'
+ * keys in a shared database. Sorted-set members are values, not keys, so
+ * they're left as they are
+ */
+export function withPrefix(
+  store: KeyValueStore,
+  prefix: string
+): KeyValueStore {
+  const k = (key: string) => `${prefix}${key}`
+  return {
+    get: (key) => store.get(k(key)),
+    take: (key) => store.take(k(key)),
+    set: (key, value, options) => store.set(k(key), value, options),
+    del: (key) => store.del(k(key)),
+    incr: (key, ttlSeconds) => store.incr(k(key), ttlSeconds),
+    zadd: (key, score, member) => store.zadd(k(key), score, member),
+    zrangeByScore: (key, min, max) => store.zrangeByScore(k(key), min, max),
+    zrem: (key, member) => store.zrem(k(key), member),
+    zremRangeByScore: (key, min, max) =>
+      store.zremRangeByScore(k(key), min, max)
+  }
+}
