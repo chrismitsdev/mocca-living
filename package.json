@@ -7,11 +7,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc",
+    "typecheck": "next typegen && tsc",
     "lint": "biome check",
     "lint-intl": "eloqnt lint",
+    "check": "pnpm typecheck && pnpm lint && pnpm lint-intl",
     "email": "email dev",
-    "clean": "rimraf .next dist node_modules pnpm-lock.yaml"
+    "clean": "rimraf node_modules .next dist pnpm-lock.yaml"
   },
   "devDependencies": {
     "@adamscybot/react-leaflet-component-marker": "^2.0.3",
@@ -50,5 +51,5 @@
     "typescript": "7.0.2",
     "valibot": "^1.6.0"
   },
-  "packageManager": "pnpm@11.22.0"
+  "packageManager": "pnpm@12.28.0"
 }
