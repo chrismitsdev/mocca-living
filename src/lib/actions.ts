@@ -1,6 +1,9 @@
 'use server'
 
+import {clientIp, isBotSubmission, isSpamLike} from '@chrismitsdev/contact-mail'
+import {headers} from 'next/headers'
 import type {Locale} from 'next-intl'
+import {getTranslations} from 'next-intl/server'
 import {
   type BaseIssue,
   check,
@@ -19,94 +22,9 @@ import {
   string,
   trim
 } from 'valibot'
-import {sendContactForm} from '@/src/lib/send-contact-form'
-
-const bannedKeywordPatterns = [
-  // Traffic‑boosting offers
-  /\btraffic\b/i,
-  /\bvisitors\b/i,
-  /\breach\b/i,
-  /\bexposure\b/i,
-  /\bmaximize reach\b/i,
-  /\bturn visitors into opportunities\b/i,
-  /\btargeted visitors\b/i,
-
-  // Boost / AI / Growth
-  /\bboost\b/i,
-  /\bboost your traffic\b/i,
-  /\bai\b/i,
-  /\bartificial intelligence\b/i,
-  /\bgrowth\b/i,
-  /\bgenerate leads\b/i,
-  /\bamplify\b/i,
-  /\bengagement\b/i,
-
-  // Trial / Subscription / Packages
-  /\bfree trial\b/i,
-  /\btrial\b/i,
-  /\bone-week\b/i,
-  /\bno-cost trial\b/i,
-  /\bmonth-by-month\b/i,
-  /\bsubscription\b/i,
-  /\bscale up\b/i,
-  /\b(350,000|400,000|4,000|thousands)\b/i,
-
-  // Lead‑generation pitches
-  /\bleads\b/i,
-  /\blow website leads\b/i,
-  /\blead generation\b/i,
-  /\blead gen\b/i,
-  /\bget increased leads\b/i,
-
-  // Social / Video platforms
-  /\binstagram\b/i,
-  /\byoutube\b/i,
-  /\bshorts\b/i,
-  /\bsocial channels\b/i,
-  /\bautomating\b/i,
-  /\bhashtags\b/i,
-
-  // SEO / Content writing
-  /\bseo\b/i,
-  /\bsearch ranking\b/i,
-  /\bblog posts\b/i,
-  /\bcontent\b/i,
-  /\bauthor blog posts\b/i,
-  /\bfeature them\b/i,
-
-  // Hiring / Services
-  /\bhire me\b/i,
-  /\bauthor\b/i,
-  /\bwriter\b/i,
-  /\baffordable\b/i,
-  /\bservice\b/i,
-  /\bpackages\b/i,
-  /\boffer\b/i,
-
-  // URLs / Shorteners
-  /http[s]?:\/\//i,
-  /\bow\.ly\b/i,
-  /\bcutt\.ly\b/i,
-  /\bt\.ly\b/i,
-  /\bbit\.ly\b/i,
-  /\btinyurl\b/i,
-
-  // CTAs & spammy verbs
-  /\bclick here\b/i,
-  /\bwatch this\b/i,
-  /\bsee the results\b/i,
-  /\bget more info\b/i,
-  /\blet’s boost\b/i,
-  /\bact now\b/i,
-  /\blimited time\b/i,
-  /\bguarantee\b/i,
-  /\brisk-free\b/i,
-
-  // Misc
-  /\bweight loss\b/i,
-  /\bdiet\b/i,
-  /\bsupplements\b/i
-]
+import {ContactFormClient} from '@/src/components/email/contact-form-client'
+import {ContactFormInternal} from '@/src/components/email/contact-form-internal'
+import {contactMailer} from '@/src/lib/contact-mailer'
 
 setSpecificMessage(string, 'Πρέπει να είναι γράμματα & αριθμοί', 'el')
 setSpecificMessage(string, 'Must contain only letters & numbers', 'en')
@@ -137,18 +55,6 @@ const messages = {
     tr: 'Geçersiz e-posta formatı',
     bg: 'Невалиден формат на имейл'
   },
-  bannedEmail: {
-    el: 'Η διεύθυνση email δεν επιτρέπεται',
-    en: 'Email address is not allowed',
-    tr: 'E-posta adresine izin verilmiyor',
-    bg: 'Имейл адресът не е разрешен'
-  },
-  checkEmail: {
-    el: 'Αποδεκτά email: gmail, icloud, yahoo',
-    en: 'Accepted email: gmail, icloud, yahoo',
-    tr: 'Kabul edilen e-posta: gmail, icloud, yahoo',
-    bg: 'Приети имейли: gmail, icloud, yahoo'
-  },
   checkSpam: {
     el: 'Βρέθηκε ανεπιθύμητο μήνυμα, δοκιμάστε να αναδιατυπώσετε.',
     en: 'Spam-like message detected, please try rephrasing.',
@@ -161,30 +67,6 @@ const messages = {
     tr: 'Geçersiz telefon numarası formatı',
     bg: 'Невалиден формат на телефонен номер'
   }
-}
-
-const emailProviders = ['@gmail.com', '@icloud.com', '@yahoo.com']
-
-function possiblySpamMessage(input: string) {
-  const text = input.toLowerCase()
-
-  const hasGreeting = /^(hi|hello|dear)\b/.test(text)
-  const hasCTA = /(let me know|mind if i|interested in|send you|show you)/.test(
-    text
-  )
-  const hasOffer =
-    /(grow|boost|advertise|promote|video|followers|traffic)/.test(text)
-  const hasLink = /http[s]?:\/\//.test(text)
-  const hasSignature = /(regards|kind regards|best regards)/.test(text)
-
-  let score = 0
-  if (hasGreeting) score++
-  if (hasCTA) score++
-  if (hasOffer) score++
-  if (hasLink) score++
-  if (hasSignature) score++
-
-  return score >= 3
 }
 
 function printIssueMessage(key: keyof typeof messages) {
@@ -208,11 +90,7 @@ const ContactFormSchema = object({
     string(),
     trim(),
     nonEmpty(),
-    email(printIssueMessage('isEmailFormat')),
-    check(
-      (input) => emailProviders.some((p) => input.endsWith(p)),
-      printIssueMessage('checkEmail')
-    )
+    email(printIssueMessage('isEmailFormat'))
   ),
   phone: pipe(
     string(),
@@ -227,12 +105,7 @@ const ContactFormSchema = object({
     string(),
     trim(),
     nonEmpty(),
-    check(
-      (input) =>
-        !bannedKeywordPatterns.some((pattern) => pattern.test(input)) &&
-        !possiblySpamMessage(input),
-      printIssueMessage('checkSpam')
-    )
+    check((input) => !isSpamLike(input), printIssueMessage('checkSpam'))
   ),
   consent: literal('on')
 })
@@ -242,7 +115,11 @@ type ContactFormErrors = Partial<Record<keyof ContactFormData, string>>
 export type ContactFormActionState = {
   data: ContactFormData
   errors: ContactFormErrors
-} & ({ok: null} | {ok: true} | {ok: false; type: 'validation' | 'api'})
+} & (
+  | {ok: null}
+  | {ok: true}
+  | {ok: false; type: 'validation' | 'api' | 'rateLimited'}
+)
 
 export async function contactFormAction(
   locale: Locale,
@@ -254,15 +131,9 @@ export async function contactFormAction(
     ...Object.fromEntries(formData)
   } as ContactFormData
 
-  // Honeypot
-  const honeypot = formData.get('company_website')?.toString().trim()
-  if (honeypot) {
-    return {
-      data,
-      errors: {},
-      ok: false,
-      type: 'validation'
-    }
+  // Honeypot or filled in too fast: only bots do that. Pretend success.
+  if (isBotSubmission(formData)) {
+    return {data: {} as ContactFormData, errors: {}, ok: true}
   }
 
   // Valibot
@@ -284,14 +155,29 @@ export async function contactFormAction(
     }
   }
 
-  // Resend
-  const error = await sendContactForm(locale, result.output)
-  if (error) {
+  // Resend: the enquiry to the owner and a confirmation to the visitor.
+  // Rate-limited per IP (3 per 10 minutes, 10 per day); the confirmation has
+  // its own, stricter limits and is skipped past them
+  const t = await getTranslations({
+    locale,
+    namespace: 'Components.contact-form-client'
+  })
+  const sent = await contactMailer.send({
+    ip: clientIp(await headers()),
+    replyTo: result.output.email,
+    fields: result.output,
+    content: {react: ContactFormInternal(result.output)},
+    confirmation: {
+      subject: t('subject'),
+      react: ContactFormClient({locale, formData: result.output})
+    }
+  })
+  if (!sent.ok) {
     return {
       data: result.output,
       errors: {},
       ok: false,
-      type: 'api'
+      type: sent.reason === 'rate-limited' ? 'rateLimited' : 'api'
     }
   }
 

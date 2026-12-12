@@ -272,6 +272,10 @@
             "api": {
               "title": "Gönderme başarısız",
               "description": "E-posta hizmetiyle iletişim kurulurken bir hata oluştu. Lütfen daha sonra tekrar deneyin."
+            },
+            "rateLimited": {
+              "title": "Çok fazla mesaj",
+              "description": "Kısa sürede birkaç mesaj gönderdiniz. Lütfen birkaç dakika sonra tekrar deneyin."
             }
           }
         }
