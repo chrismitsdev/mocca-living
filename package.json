@@ -37,7 +37,7 @@
     "husky": "^9.1.7",
     "leaflet": "^1.9.4",
     "mailauth": "^8.0.4",
-    "motion": "^14.14.0",
+    "motion": "^15.0.2",
     "next": "^16.5.1",
     "next-intl": "^4.17.1",
     "postal-mime": "^4.1.4",
