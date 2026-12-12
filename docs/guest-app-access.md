@@ -253,11 +253,12 @@ within seconds, and the ARC attestation records the result at arrival.
 
 Keys are namespaced `guest:*` (guest app) and `admin:*` (admin), with `:`
 between levels (renamed from `guestApp*` on 10 Nov 2026). The database
-(`shared-redis`) is shared with other sites, so the store adds `mocca:` in
-front of every key (`src/lib/guest-app/store/upstash.ts`; existing keys moved
-on 12 Dec 2026 by a one-off script, removed after use; see commit
-`6ad6330`). Key names below leave
-the prefix out; in the Upstash console, type it: `mocca:guest:reservation:…`.
+(`shared-redis`) is shared with other sites, so the store adds the package name,
+`mocca-living:`, in front of every key (`src/lib/guest-app/store/upstash.ts`).
+On 12 Dec 2026 the existing keys moved under `mocca:` (one-off script, commit
+`6ad6330`), then to `mocca-living:` the same day (only short-lived admin keys
+existed by then, so they were left to expire). Key names below leave
+the prefix out; in the Upstash console, type it: `mocca-living:guest:reservation:…`.
 
 `guest:reservation:<normalisedReservationNumber>`:
 
@@ -715,14 +716,14 @@ CLI in the stored format. Set `EXAT` to
 00:00 Athens, 3 days after checkout, and add it to the index:
 
 ```
-SET mocca:guest:reservation:TEST2026 '{"reservationNumber":"TEST2026","channel":"admin","property":"mocca-city","status":"confirmed","bookerName":"Test Tester","checkIn":"<YYYY-MM-DD>","checkOut":"<YYYY-MM-DD>","guestCount":2,"sourceUpdatedAt":"<ISO>","audit":[{"at":"<ISO>","by":"<admin email>","action":"added manually (test)"}]}' EXAT <epoch seconds>
-ZADD mocca:guest:reservationIndex <same epoch seconds> TEST2026
+SET mocca-living:guest:reservation:TEST2026 '{"reservationNumber":"TEST2026","channel":"admin","property":"mocca-city","status":"confirmed","bookerName":"Test Tester","checkIn":"<YYYY-MM-DD>","checkOut":"<YYYY-MM-DD>","guestCount":2,"sourceUpdatedAt":"<ISO>","audit":[{"at":"<ISO>","by":"<admin email>","action":"added manually (test)"}]}' EXAT <epoch seconds>
+ZADD mocca-living:guest:reservationIndex <same epoch seconds> TEST2026
 ```
 
 Run the `SET` and the `ZADD` as **separate commands**; pasted together on
 one line, the CLI returns `ERR syntax error`. Remove the record with
-`DEL mocca:guest:reservation:TEST2026` and `ZREM
-mocca:guest:reservationIndex TEST2026`. Records written in an older format (e.g. before `bookerName` or
+`DEL mocca-living:guest:reservation:TEST2026` and `ZREM
+mocca-living:guest:reservationIndex TEST2026`. Records written in an older format (e.g. before `bookerName` or
 `reservationNumber`) must be re-inserted.
 
 For the "not yet" and "ended" outcomes, add two more records the same way
@@ -745,7 +746,7 @@ checked out yesterday).
 | 5 wrong names, then the correct one                | "Too many attempts" toast (run last; 15-minute lockout) |
 
 To lift a lockout early, delete
-`mocca:guest:rateLimit:reservationNumber:<number>`.
+`mocca-living:guest:rateLimit:reservationNumber:<number>`.
 
 **Admin checklist** (preview, `/admin`; all passed on 21 Nov 2026):
 
@@ -819,8 +820,8 @@ fails, but the login page forwards the existing session. That's expected.
    - Add the four `GUEST_APP_WIFI_*` variables and `NAKORDONI_API_KEY` for
      Production.
    - Remove the temporary Gmail condition from the Hostinger filter.
-   - Delete any manual test bookings (`mocca:guest:reservation:TEST*` and
-     their `mocca:guest:reservationIndex` entries) from the shared Upstash database
+   - Delete any manual test bookings (`mocca-living:guest:reservation:TEST*` and
+     their `mocca-living:guest:reservationIndex` entries) from the shared Upstash database
      (§11).
 
 Resend free plan limits to keep in mind: received emails count towards the

@@ -15,10 +15,12 @@ const finite = (value: number) =>
 
 /**
  * `shared-redis` holds keys for several sites, so every key this app writes
- * starts with `mocca:` (e.g. `mocca:guest:reservation:<number>`). The key
- * names in the code leave it out; this is the only place it's added
+ * starts with the package name (e.g. `mocca-living:guest:reservation:<n>`).
+ * The key names in the code leave it out; this is the only place it's added.
+ * A test keeps it equal to package.json's name: renaming the package means
+ * migrating the stored keys
  */
-const KEY_PREFIX = 'mocca:'
+export const KEY_PREFIX = 'mocca-living:'
 
 let redis: Redis | undefined
 
