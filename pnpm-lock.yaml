@@ -258,8 +258,8 @@ importers:
         specifier: ^16.5.1
         version: 16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
-        specifier: ^4.17.1
-        version: 4.17.1(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: ^4.17.2
+        version: 4.17.2(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       postal-mime:
         specifier: ^4.1.4
         version: 4.2.1
@@ -886,8 +886,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@isaacs/nonrecursive-glob-match@1.0.3':
-    resolution: {integrity: sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==}
+  '@isaacs/nonrecursive-glob-match@1.1.0':
+    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2706,8 +2706,8 @@ packages:
     resolution: {integrity: sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==}
     engines: {node: '>=6'}
 
-  glob@14.0.3:
-    resolution: {integrity: sha512-A1vjIwC3qpdCso45Iw127gnp7sPhqgY8lUQhDrArIs+GbmfaaVPFuoyy7WyLT9EPZCRZ7j7aLdwUhQmHWesEow==}
+  glob@14.0.9:
+    resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
   graceful-fs@4.2.11:
@@ -2946,8 +2946,8 @@ packages:
     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
     engines: {node: '>=18'}
 
-  minimatch@11.0.4:
-    resolution: {integrity: sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==}
+  minimatch@11.0.12:
+    resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -3002,8 +3002,8 @@ packages:
   next-intl-swc-plugin-extractor@4.15.1:
     resolution: {integrity: sha512-n+CrfyQ3obIpZoaHtlHvtTLg6EuFcmSC3c71Yv0Kh4/5zenBJ8WeYP/xAnsiwQjZcaK9zie0SHwWeIG+5OJaBw==}
 
-  next-intl@4.17.1:
-    resolution: {integrity: sha512-ZjKbQJrVVNABrhjBxYg9x9OTucnsOjat0uHDn5lsspTXeMXDs+SuQyN2SpDWF/53jtNhal9SO4My6kuDTSub2Q==}
+  next-intl@4.17.2:
+    resolution: {integrity: sha512-afcNxHpD5AFctvCJiLH4C+rRCHSV40+qkq8r2TX4LDrwdh4SnYQ4BuZc/66gf79igsrZ7LsIyLN38WV98LJCYg==}
     peerDependencies:
       '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       next: ^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
@@ -3433,8 +3433,8 @@ packages:
       '@types/react':
         optional: true
 
-  use-intl@4.16.1:
-    resolution: {integrity: sha512-t93soPTSztjXqkyIgGehfj7vTSQ66335VtHxiwEKwqrfF97HB4DSQ9hAcAi4l8Llxfxe6XwRUhupx6JKuIA6nw==}
+  use-intl@4.16.2:
+    resolution: {integrity: sha512-PJ+qmpBkQvmDTzRVtZucwURQmezIAAkECKlU/2T14iKMFb5biPE91lRh1ArerM1WWubyyu42cFjA5AuUdWYWJQ==}
     peerDependencies:
       '@types/react': ^17.0.0 || ^18.0.0 || ^19.0.0
       react: ^17.0.0 || ^18.0.0 || >=19.0.0-rc <19.0.0 || ^19.0.0
@@ -3763,7 +3763,7 @@ snapshots:
     dependencies:
       '@eloqnt/config': 0.1.2
       '@eloqnt/format-json': 0.1.2
-      '@eloqnt/format-po': 0.1.2
+      '@eloqnt/format-po': 0.1.3
 
   '@eloqnt/po-parser@2.2.1': {}
 
@@ -4028,7 +4028,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.0.3': {}
+  '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -5624,9 +5624,9 @@ snapshots:
 
   get-nonce@1.0.1: {}
 
-  glob@14.0.3:
+  glob@14.0.9:
     dependencies:
-      minimatch: 11.0.4
+      minimatch: 11.0.12
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -5820,9 +5820,9 @@ snapshots:
 
   mimic-function@5.0.1: {}
 
-  minimatch@11.0.4:
+  minimatch@11.0.12:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.0.3
+      '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
 
   minimist@1.2.8: {}
@@ -5857,7 +5857,7 @@ snapshots:
 
   next-intl-swc-plugin-extractor@4.15.1: {}
 
-  next-intl@4.17.1(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  next-intl@4.17.2(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       '@eloqnt/config': 0.1.2
       '@eloqnt/extractor': 0.1.2(@swc/helpers@0.5.24)
@@ -5872,7 +5872,7 @@ snapshots:
       negotiator: 1.1.0
       next: 16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
-      use-intl: 4.16.1(@types/react@19.3.3)(react@19.3.1)
+      use-intl: 4.16.2(@types/react@19.3.3)(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
     transitivePeerDependencies:
@@ -6176,7 +6176,7 @@ snapshots:
 
   rimraf@6.1.4:
     dependencies:
-      glob: 14.0.3
+      glob: 14.0.9
       package-json-from-dist: 1.0.1
 
   rolldown@1.4.0:
@@ -6387,7 +6387,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  use-intl@4.16.1(@types/react@19.3.3)(react@19.3.1):
+  use-intl@4.16.2(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@eloqnt/icu-minify': 4.16.1
       '@formatjs/fast-memoize': 3.1.8
