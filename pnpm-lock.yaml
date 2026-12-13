@@ -193,7 +193,7 @@ importers:
         version: 2.6.10
       '@chrismitsdev/contact-mail':
         specifier: github:chrismitsdev/contact-mail#v1.0.0
-        version: https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254(@upstash/redis@1.41.1)(resend@6.43.1(@react-email/render@2.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))
+        version: https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254(resend@6.43.1(@react-email/render@2.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))
       '@eloqnt/cli':
         specifier: ^0.9.1
         version: 0.9.1(@swc/helpers@0.5.24)
@@ -252,8 +252,8 @@ importers:
         specifier: ^16.5.1
         version: 16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
-        specifier: ^4.17.1
-        version: 4.17.1(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: ^4.17.2
+        version: 4.17.2(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
@@ -430,11 +430,7 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-U+ThftXwJgbkby/S58w3ij33q2/Tri7gQmiQc95e29yohOdA2D6iGni28Ud6nEfxfa9zHKt6rL83qeeCZGO+8Q==, tarball: https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254}
     version: 1.0.0
     peerDependencies:
-      '@upstash/redis': ^1.41.1
       resend: ^6.43.0
-    peerDependenciesMeta:
-      '@upstash/redis':
-        optional: true
 
   '@clack/core@1.5.1':
     resolution: {integrity: sha512-iHTrHA8MtVuLl2TfZySmcKv1qO2PoyC9Z7pfSDozEuV5vtY3/wcOPKJXlqJ5Oq2Cx5DDGQGAMVx6HZfRRoVEbQ==}
@@ -2875,8 +2871,8 @@ packages:
   next-intl-swc-plugin-extractor@4.15.1:
     resolution: {integrity: sha512-n+CrfyQ3obIpZoaHtlHvtTLg6EuFcmSC3c71Yv0Kh4/5zenBJ8WeYP/xAnsiwQjZcaK9zie0SHwWeIG+5OJaBw==}
 
-  next-intl@4.17.1:
-    resolution: {integrity: sha512-ZjKbQJrVVNABrhjBxYg9x9OTucnsOjat0uHDn5lsspTXeMXDs+SuQyN2SpDWF/53jtNhal9SO4My6kuDTSub2Q==}
+  next-intl@4.17.2:
+    resolution: {integrity: sha512-afcNxHpD5AFctvCJiLH4C+rRCHSV40+qkq8r2TX4LDrwdh4SnYQ4BuZc/66gf79igsrZ7LsIyLN38WV98LJCYg==}
     peerDependencies:
       '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       next: ^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
@@ -3260,8 +3256,8 @@ packages:
       '@types/react':
         optional: true
 
-  use-intl@4.16.1:
-    resolution: {integrity: sha512-t93soPTSztjXqkyIgGehfj7vTSQ66335VtHxiwEKwqrfF97HB4DSQ9hAcAi4l8Llxfxe6XwRUhupx6JKuIA6nw==}
+  use-intl@4.16.2:
+    resolution: {integrity: sha512-PJ+qmpBkQvmDTzRVtZucwURQmezIAAkECKlU/2T14iKMFb5biPE91lRh1ArerM1WWubyyu42cFjA5AuUdWYWJQ==}
     peerDependencies:
       '@types/react': ^17.0.0 || ^18.0.0 || ^19.0.0
       react: ^17.0.0 || ^18.0.0 || >=19.0.0-rc <19.0.0 || ^19.0.0
@@ -3515,7 +3511,7 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.10':
     optional: true
 
-  '@chrismitsdev/contact-mail@https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254(@upstash/redis@1.41.1)(resend@6.43.1(@react-email/render@2.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))':
+  '@chrismitsdev/contact-mail@https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254(resend@6.43.1(@react-email/render@2.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))':
     dependencies:
       resend: 6.43.1(@react-email/render@2.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
     optionalDependencies:
@@ -3583,7 +3579,7 @@ snapshots:
     dependencies:
       '@eloqnt/config': 0.1.2
       '@eloqnt/format-json': 0.1.2
-      '@eloqnt/format-po': 0.1.2
+      '@eloqnt/format-po': 0.1.3
 
   '@eloqnt/po-parser@2.2.1': {}
 
@@ -5551,7 +5547,7 @@ snapshots:
 
   next-intl-swc-plugin-extractor@4.15.1: {}
 
-  next-intl@4.17.1(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  next-intl@4.17.2(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       '@eloqnt/config': 0.1.2
       '@eloqnt/extractor': 0.1.2(@swc/helpers@0.5.24)
@@ -5566,7 +5562,7 @@ snapshots:
       negotiator: 1.1.0
       next: 16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
-      use-intl: 4.16.1(@types/react@19.3.3)(react@19.3.1)
+      use-intl: 4.16.2(@types/react@19.3.3)(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
     transitivePeerDependencies:
@@ -6045,7 +6041,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  use-intl@4.16.1(@types/react@19.3.3)(react@19.3.1):
+  use-intl@4.16.2(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@eloqnt/icu-minify': 4.16.1
       '@formatjs/fast-memoize': 3.1.8
