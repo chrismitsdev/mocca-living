@@ -1,5 +1,6 @@
 'use client'
 
+import {ContactHoneypot} from '@chrismitsdev/contact-mail/react'
 import {
   IconMail,
   IconMessage,
@@ -18,7 +19,6 @@ import {Textarea} from '@/src/components/ui/textarea'
 import {toast} from '@/src/components/ui/toast'
 import {type ContactFormActionState, contactFormAction} from '@/src/lib/actions'
 import {FormDialog} from './form-dialog'
-import {FormHoneypot} from './form-honeypot'
 
 const initialState = {
   data: {} as ContactFormActionState['data'],
@@ -53,7 +53,7 @@ function Form() {
       action={action}
       noValidate
     >
-      <FormHoneypot />
+      <ContactHoneypot />
       <div className='grid gap-y-4 gap-x-6 @xl:grid-cols-3'>
         <FormControl
           id='fullname'
