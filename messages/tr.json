@@ -276,6 +276,10 @@
             "rateLimited": {
               "title": "Çok fazla mesaj",
               "description": "Kısa sürede birkaç mesaj gönderdiniz. Lütfen birkaç dakika sonra tekrar deneyin."
+            },
+            "tooFast": {
+              "title": "Lütfen tekrar deneyin",
+              "description": "Form çok hızlı gönderildi. Lütfen birkaç saniye bekleyip tekrar gönderin."
             }
           }
         }
