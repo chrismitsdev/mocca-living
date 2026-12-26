@@ -193,7 +193,7 @@ importers:
         version: 2.6.11
       '@chrismitsdev/contact-mail':
         specifier: github:chrismitsdev/contact-mail#v1.0.0
-        version: https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254(@upstash/redis@1.41.1)(resend@6.48.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))
+        version: https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254(resend@6.48.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))
       '@eloqnt/cli':
         specifier: ^0.9.1
         version: 0.9.1(@swc/helpers@0.5.24)
@@ -276,8 +276,8 @@ importers:
         specifier: ^6.48.0
         version: 6.48.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
+        specifier: ^6.1.6
+        version: 6.1.6
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.12)
@@ -430,11 +430,7 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-U+ThftXwJgbkby/S58w3ij33q2/Tri7gQmiQc95e29yohOdA2D6iGni28Ud6nEfxfa9zHKt6rL83qeeCZGO+8Q==, tarball: https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254}
     version: 1.0.0
     peerDependencies:
-      '@upstash/redis': ^1.41.1
       resend: ^6.43.0
-    peerDependenciesMeta:
-      '@upstash/redis':
-        optional: true
 
   '@clack/core@1.6.0':
     resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
@@ -833,8 +829,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@isaacs/nonrecursive-glob-match@1.1.8':
-    resolution: {integrity: sha512-sm3aWXfsWRV8Q8EN1QAabxPrKoHPkqaXmjtCyMQQTcHCUMwHlddg9BJLJ0dChVyQZ9yEgo7o+hT5SrP+QR06ag==}
+  '@isaacs/nonrecursive-glob-match@1.1.10':
+    resolution: {integrity: sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2602,8 +2598,8 @@ packages:
     resolution: {integrity: sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==}
     engines: {node: '>=6'}
 
-  glob@15.0.8:
-    resolution: {integrity: sha512-7VD35dP9lPgD6E8QIlQcFxUv28cu04HE7EsLOzb4fvbJmdy3NazgLGMd+SGrZWjob0ZPYubRz95Am9M7bH/RDQ==}
+  glob@15.0.10:
+    resolution: {integrity: sha512-hl78sqljbrc9wePN2ymY7j+5MHz9cke4ts6N8mz319Iviiky46bDXhtP1mInQgxegnnF87aINzYCv+JKpPxA2Q==}
     engines: {node: 20 || >=22}
 
   graceful-fs@4.2.12:
@@ -2806,8 +2802,8 @@ packages:
     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
     engines: {node: '>=18'}
 
-  minimatch@11.0.17:
-    resolution: {integrity: sha512-SdnhZOAOPrdJXUaAO1pFPHYX7qNmY7hqNPyPvIog8rB9hf4C0cHb0LIM6mAOK1dxZ/A+B3L4NrlfbXoZHkco1Q==}
+  minimatch@11.0.22:
+    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -2933,8 +2929,8 @@ packages:
   parseley@0.13.1:
     resolution: {integrity: sha512-uNBJZzmb60l6p6VWLTmevizNAGnE0xoSf1n0B4q3ntegDNzcS68NRCcBDZTcyXHxt2XhBChsCuqj4M+nChvE/A==}
 
-  path-scurry@4.1.2:
-    resolution: {integrity: sha512-oq4e9nNEdqaaFQVKfx2agcXj8kQbUq0R3dHXYuI5vOUfDKgCamsNKqvpeEaCTJa2MkYSvsfH9s2RH0CSIzoBug==}
+  path-scurry@4.1.5:
+    resolution: {integrity: sha512-yVN2n74Tx+DidAeKDI3u4qjpzNdlbCKQOYZD9pXJ1AD2FiT/ND3t6Mgvh+bMob/wmJMvY3W2dxHHA39EYmx0NA==}
     engines: {node: 20 || >=22}
 
   pathe@2.0.3:
@@ -3075,8 +3071,8 @@ packages:
       '@react-email/render':
         optional: true
 
-  rimraf@6.1.5:
-    resolution: {integrity: sha512-gcNfGUwu0LdM82sEP6J43BqBEtmPXbUEFRqLx44N5QuWI/juZWh78V6op/0LAO0oEZF11+4niWgJqpzKdmpQVw==}
+  rimraf@6.1.6:
+    resolution: {integrity: sha512-pM3zwgzD1R0teSBwc/fPtyCmfdrU/xz6eS/3zK0obbTmDV1Pg50ep2qnSiXO4On71AMBgsSSrnET5U12OtYdlw==}
     engines: {node: 20 || >=22}
     hasBin: true
 
@@ -3491,7 +3487,7 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.11':
     optional: true
 
-  '@chrismitsdev/contact-mail@https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254(@upstash/redis@1.41.1)(resend@6.48.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))':
+  '@chrismitsdev/contact-mail@https://codeload.github.com/chrismitsdev/contact-mail/tar.gz/69a56fb3ab53cd0ac3139ab825a81819733a4254(resend@6.48.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))':
     dependencies:
       resend: 6.48.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
     optionalDependencies:
@@ -3788,7 +3784,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.8': {}
+  '@isaacs/nonrecursive-glob-match@1.1.10': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -5321,10 +5317,10 @@ snapshots:
 
   get-nonce@1.0.1: {}
 
-  glob@15.0.8:
+  glob@15.0.10:
     dependencies:
-      minimatch: 11.0.17
-      path-scurry: 4.1.2
+      minimatch: 11.0.22
+      path-scurry: 4.1.5
 
   graceful-fs@4.2.12: {}
 
@@ -5472,9 +5468,9 @@ snapshots:
 
   mimic-function@5.0.1: {}
 
-  minimatch@11.0.17:
+  minimatch@11.0.22:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.8
+      '@isaacs/nonrecursive-glob-match': 1.1.10
       brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
@@ -5605,7 +5601,7 @@ snapshots:
       leac: 0.7.0
       peberminta: 0.10.0
 
-  path-scurry@4.1.2: {}
+  path-scurry@4.1.5: {}
 
   pathe@2.0.3: {}
 
@@ -5792,9 +5788,9 @@ snapshots:
     optionalDependencies:
       '@react-email/render': 2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  rimraf@6.1.5:
+  rimraf@6.1.6:
     dependencies:
-      glob: 15.0.8
+      glob: 15.0.10
       package-json-from-dist: 1.0.1
 
   rolldown@1.5.1:
