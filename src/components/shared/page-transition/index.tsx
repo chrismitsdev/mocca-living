@@ -46,15 +46,17 @@ const anim = (variants: Variants) => ({
 
 function PageTransition({children}: React.PropsWithChildren) {
   const pathname = usePathname()
+  // The server can't know this preference, so the markup must not depend on it
+  // (hydration error). A constant key means no page ever leaves, so nothing
+  // animates
   const reduceMotion = useReducedMotion()
-
-  if (reduceMotion) return children
+  const routeKey = reduceMotion ? 'reduced-motion' : pathname
 
   return (
     <>
       <AnimatePresence initial={false}>
         <motion.div
-          key={pathname}
+          key={routeKey}
           aria-hidden
           className='fixed inset-0 bg-surface-3 z-100 flex justify-center items-center'
           {...anim(slide)}
@@ -72,7 +74,7 @@ function PageTransition({children}: React.PropsWithChildren) {
         initial={false}
       >
         <div
-          key={pathname}
+          key={routeKey}
           className='bg-black'
         >
           <motion.div
