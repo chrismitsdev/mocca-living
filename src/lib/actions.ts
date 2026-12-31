@@ -1,6 +1,12 @@
 'use server'
 
-import {botSignal, clientIp, isSpamLike} from '@chrismitsdev/contact-mail'
+import {
+  botSignal,
+  clientIp,
+  isSpamLike,
+  isValidPhone,
+  normalizePhone
+} from '@chrismitsdev/contact-mail'
 import {headers} from 'next/headers'
 import type {Locale} from 'next-intl'
 import {getTranslations} from 'next-intl/server'
@@ -16,10 +22,10 @@ import {
   nonEmpty,
   object,
   pipe,
-  regex,
   safeParse,
   setSpecificMessage,
   string,
+  transform,
   trim
 } from 'valibot'
 import {ContactFormClient} from '@/src/components/email/contact-form-client'
@@ -61,11 +67,11 @@ const messages = {
     tr: 'İstenmeyen bir mesaj tespit edildi, lütfen yeniden ifade etmeyi deneyin.',
     bg: 'Открито е съобщение, подобно на спам, моля опитайте да го преформулирате.'
   },
-  phoneRegex: {
-    el: 'Μη έγκυρη μορφή αριθμού τηλεφώνου',
-    en: 'Invalid phone number format',
-    tr: 'Geçersiz telefon numarası formatı',
-    bg: 'Невалиден формат на телефонен номер'
+  phone: {
+    el: 'Μη έγκυρος αριθμός. Για εξωτερικό, βάλτε κωδικό χώρας (π.χ. +359)',
+    en: 'Invalid number. Outside Greece, add the country code (e.g. +44)',
+    tr: 'Geçersiz numara. Ülke kodunu ekleyin (örn. +90)',
+    bg: 'Невалиден номер. Добавете кода на държавата (напр. +359)'
   }
 }
 
@@ -96,10 +102,9 @@ const ContactFormSchema = object({
     string(),
     trim(),
     nonEmpty(),
-    regex(
-      /^(?:(\+30|0)?(2\d{9}|69\d{8})|(\+90|0)?([1-9]\d{9})|(\+359|0)?(87\d|88\d|89\d|2)\d{7}|(\+1|1)?\d{10}|(\+44|0)?\d{10,11})$/,
-      printIssueMessage('phoneRegex')
-    )
+    transform(normalizePhone),
+    // Greek numbers, or any number with its country code
+    check(isValidPhone, printIssueMessage('phone'))
   ),
   message: pipe(
     string(),
