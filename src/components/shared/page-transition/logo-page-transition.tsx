@@ -50,14 +50,16 @@ const anim = (variants: Variants) => ({
  */
 function LogoPageTransition({children}: React.PropsWithChildren) {
   const pathname = usePathname()
+  // The server can't know this preference, so the markup must not depend on it
+  // (hydration error). A constant key means no page ever leaves, so nothing
+  // animates
   const reduceMotion = useReducedMotion()
   // The guest app counts as one page here: it has its own sideways
   // transition (SlidePageTransition), so this one only plays on the way in
   // and out of it
   const inGuestApp = pathname === '/guests' || pathname.startsWith('/guests/')
-  const routeKey = inGuestApp ? '/guests' : pathname
-
-  if (reduceMotion) return children
+  const pageKey = inGuestApp ? '/guests' : pathname
+  const routeKey = reduceMotion ? 'reduced-motion' : pageKey
 
   return (
     <>
