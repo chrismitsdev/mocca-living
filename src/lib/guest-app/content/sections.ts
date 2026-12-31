@@ -9,12 +9,7 @@ import {
 } from '@tabler/icons-react'
 
 export type GuestSection =
-  | 'wifi'
-  | 'devices'
-  | 'emergency'
-  | 'border'
-  | 'currency'
-  | 'check-out'
+  'wifi' | 'devices' | 'emergency' | 'border' | 'currency' | 'check-out'
 
 /**
  * Sections of /guests/<property>, in display order, with the icon used on the

@@ -102,11 +102,7 @@ export async function getReservation(
 }
 
 export type ApplyOutcome =
-  | 'created'
-  | 'updated'
-  | 'stale'
-  | 'revoked'
-  | 'expired'
+  'created' | 'updated' | 'stale' | 'revoked' | 'expired'
 
 /**
  * Apply a parsed reservation email. Older or duplicate emails are ignored,

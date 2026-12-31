@@ -11,11 +11,7 @@ export type BorderDirection = 'turkey' | 'bulgaria'
 
 /** Our crossings; names in Pages.guest-app.border.crossings */
 export type CrossingId =
-  | 'kipi'
-  | 'kastanies'
-  | 'nymfaia'
-  | 'kyprinos'
-  | 'ormenio'
+  'kipi' | 'kastanies' | 'nymfaia' | 'kyprinos' | 'ormenio'
 
 /** Crossings shown per direction, leaving Greece by car, nearest first */
 export const BORDER_CROSSINGS: Record<
@@ -65,8 +61,7 @@ export type CrossingWait = {
 }
 
 export type BorderWaits =
-  | {ok: true; crossings: CrossingWait[]}
-  | {ok: false; crossings: CrossingWait[]}
+  {ok: true; crossings: CrossingWait[]} | {ok: false; crossings: CrossingWait[]}
 
 // Our own thresholds, the same scale as the Turkish driver-report sites
 // (e.g. trakyasinirkapilari.com): their wait_status is null at some
