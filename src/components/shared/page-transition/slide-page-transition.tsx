@@ -71,7 +71,11 @@ function PinWhileLeaving({children}: React.PropsWithChildren) {
  */
 function SlidePageTransition({children}: React.PropsWithChildren) {
   const pathname = usePathname()
+  // Same markup with reduced motion, since the server can't know about it
+  // (hydration error). A constant key means no page ever leaves, so nothing
+  // animates
   const reduceMotion = useReducedMotion()
+  const routeKey = reduceMotion ? 'reduced-motion' : pathname
   const [route, setRoute] = useState<{pathname: string} & Navigation>({
     pathname,
     direction: 1,
@@ -92,8 +96,6 @@ function SlidePageTransition({children}: React.PropsWithChildren) {
     scrollY: route.scrollY
   }
 
-  if (reduceMotion) return children
-
   return (
     <div className='relative flex-1 grid overflow-clip'>
       <AnimatePresence
@@ -103,7 +105,7 @@ function SlidePageTransition({children}: React.PropsWithChildren) {
       >
         <motion.div
           className='relative bg-surface-1'
-          key={pathname}
+          key={routeKey}
           custom={navigation}
           variants={slide}
           initial='initial'
